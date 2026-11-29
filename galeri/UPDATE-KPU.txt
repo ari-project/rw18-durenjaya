@@ -1,0 +1,4 @@
+Foto kpu.jpg sudah dimasukkan ke galeri publik.
+Path: galeri/foto/kpu.jpg
+Kategori: kegiatan-rw (Kegiatan RW)
+Entri foto juga sudah ditambahkan/diperbarui di galeri/galeri.json.
