@@ -2,7 +2,7 @@
   {
     "file": "foto/lapangan-fasum.jpg",
     "title": "Lapangan Fasum RW 18",
-    "category": "fasilitas",
+    "category": "fasilitas-umum",
     "description": "Area olahraga dan kegiatan bersama warga RW 18 Perum Wismajaya.",
     "alt": "Lapangan Fasum RW 18 Perum Wismajaya"
   },
@@ -10,14 +10,21 @@
     "file": "foto/kpu.jpg",
     "title": "Kegiatan KPU RW 18",
     "category": "kegiatan-rw",
-    "description": "Dokumentasi kegiatan KPU di lingkungan RW 18 Perum Wismajaya.",
-    "alt": "Dokumentasi kegiatan KPU RW 18 Perum Wismajaya"
+    "description": "Dokumentasi kegiatan pendaftaran dan pelayanan KPU di lingkungan RW 18 Perum Wismajaya.",
+    "alt": "Warga dan panitia pada kegiatan KPU RW 18"
+  },
+  {
+    "file": "foto/lapangan-fasum.jpg",
+    "title": "Lapangan Fasum RW 18",
+    "category": "fasilitas-umum",
+    "description": "Area olahraga dan kegiatan bersama warga RW 18 Perum Wismajaya.",
+    "alt": "Lapangan Fasum RW 18 Perum Wismajaya"
   },
   {
     "file": "foto/kpu1.jpg",
     "title": "Kegiatan KPU RW 18",
     "category": "kegiatan-rw",
-    "description": "Dokumentasi kegiatan KPU di lingkungan RW 18 Perum Wismajaya.",
-    "alt": "Dokumentasi kegiatan KPU RW 18 Perum Wismajaya"
-  },
+    "description": "Dokumentasi kegiatan pendaftaran dan pelayanan KPU bersama warga RW 18 Perum Wismajaya.",
+    "alt": "Dokumentasi kegiatan KPU RW 18 di area Lapangan Fasum"
+  }
 ]
