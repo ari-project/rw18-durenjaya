@@ -731,6 +731,28 @@ footer[id] {
   border-color: #a7f3d0 !important;
 }
 
+.announcement-category { scroll-margin-top: 7.5rem; }
+html { scroll-behavior: smooth; }
+#announcementGridPenting, #announcementGridKegiatan, #announcementGridLingkungan {
+  display: grid; align-items: stretch; gap: 1.1rem !important;
+}
+#announcementGridPenting .announcement-card,
+#announcementGridKegiatan .announcement-card,
+#announcementGridLingkungan .announcement-card {
+  display:flex; flex-direction:column; min-width:0; min-height:0; height:100%;
+  padding:1.25rem !important; color:var(--rw-text) !important;
+  background:var(--rw-panel) !important; border:1px solid var(--rw-border) !important;
+  border-radius:1.2rem !important; box-shadow:0 12px 30px rgba(0,0,0,.14);
+}
+#announcementGridPenting .announcement-card h3,
+#announcementGridKegiatan .announcement-card h3,
+#announcementGridLingkungan .announcement-card h3 { color:#f8fafc !important; }
+#announcementGridPenting .announcement-card p,
+#announcementGridKegiatan .announcement-card p,
+#announcementGridLingkungan .announcement-card p { color:var(--rw-muted) !important; }
+#announcementGridPenting .announcement-card button,
+#announcementGridKegiatan .announcement-card button,
+#announcementGridLingkungan .announcement-card button { margin-top:auto; padding-top:1rem; color:var(--rw-green) !important; }
 #announcementGrid {
   display: grid;
   align-items: stretch;
@@ -1436,21 +1458,12 @@ footer[id] {
                 Pilih kategori untuk menyaring informasi warga.
               </p>
 </div>
-<div class="flex flex-wrap gap-2">
-<button class="filter-btn active px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" data-filter="all">
-                Semua
-              </button>
-<button class="filter-btn px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" data-filter="penting">
-                Penting
-              </button>
-<button class="filter-btn px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" data-filter="kegiatan">
-                Kegiatan
-              </button>
-<button class="filter-btn px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" data-filter="lingkungan">
-                Lingkungan
-              </button>
-
-</div>
+<nav class="flex flex-wrap gap-2" aria-label="Navigasi kategori pengumuman">
+<a class="filter-btn active px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" href="#pengumuman-terbaru">Semua</a>
+<a class="filter-btn px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" href="#pengumuman-penting">Penting <span aria-hidden="true">↘</span></a>
+<a class="filter-btn px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" href="#pengumuman-kegiatan">Kegiatan <span aria-hidden="true">↘</span></a>
+<a class="filter-btn px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold transition" href="#pengumuman-lingkungan">Lingkungan <span aria-hidden="true">↘</span></a>
+</nav>
 </div>
 </div>
 </div>
@@ -1488,23 +1501,31 @@ footer[id] {
 </div>
 </div>
 </div>
-<!-- Daftar informasi -->
-<div class="pb-16">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-7" id="announcementGrid">
-</div>
-<div class="hidden text-center py-14" id="announcementEmpty">
-<div class="text-5xl">
-              📭
-            </div>
-<h3 class="mt-4 text-xl font-extrabold">
-              Tidak ada pengumuman
-            </h3>
-<p class="mt-2 text-slate-500">
-              Belum ada informasi pada kategori yang dipilih.
-            </p>
-</div>
-</div>
+<!-- Daftar informasi per kategori: setiap tombol mengarah ke section yang tepat -->
+<div class="pb-16" id="pengumuman-terbaru">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section id="pengumuman-penting" class="announcement-category scroll-mt-28" aria-labelledby="judul-pengumuman-penting">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div><span class="text-xs font-extrabold tracking-widest text-rose-300">PRIORITAS WARGA</span><h3 id="judul-pengumuman-penting" class="mt-1 text-2xl font-extrabold">Pengumuman Penting</h3><p class="mt-1 text-sm text-slate-400">Informasi utama yang perlu diperhatikan warga.</p></div>
+        <a class="text-sm font-bold text-emerald-300 hover:text-emerald-200" href="#pengumuman-terbaru">Kembali ke atas ↑</a>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5" id="announcementGridPenting"></div>
+    </section>
+    <section id="pengumuman-kegiatan" class="announcement-category scroll-mt-28" aria-labelledby="judul-pengumuman-kegiatan">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div><span class="text-xs font-extrabold tracking-widest text-sky-300">AGENDA & KEBERSAMAAN</span><h3 id="judul-pengumuman-kegiatan" class="mt-1 text-2xl font-extrabold">Kegiatan Warga</h3><p class="mt-1 text-sm text-slate-400">Agenda, kerja bakti, dan kegiatan bersama.</p></div>
+        <a class="text-sm font-bold text-emerald-300 hover:text-emerald-200" href="#pengumuman-terbaru">Kembali ke atas ↑</a>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5" id="announcementGridKegiatan"></div>
+    </section>
+    <section id="pengumuman-lingkungan" class="announcement-category scroll-mt-28" aria-labelledby="judul-pengumuman-lingkungan">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div><span class="text-xs font-extrabold tracking-widest text-emerald-300">LINGKUNGAN ASRI</span><h3 id="judul-pengumuman-lingkungan" class="mt-1 text-2xl font-extrabold">Informasi Lingkungan</h3><p class="mt-1 text-sm text-slate-400">Kebersihan, fasilitas umum, dan kenyamanan lingkungan.</p></div>
+        <a class="text-sm font-bold text-emerald-300 hover:text-emerald-200" href="#pengumuman-terbaru">Kembali ke atas ↑</a>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5" id="announcementGridLingkungan"></div>
+    </section>
+  </div>
 </div>
 </section>
 <!-- =========================================================
@@ -1960,27 +1981,32 @@ footer[id] {
   function closeAnnouncement() {
     announcementDetailModal?.classList.remove('show');
   }
-  function renderAnnouncements(filter = 'all') {
-    if (!announcementGrid) return;
-    announcementGrid.innerHTML = '';
-    const visible = announcements.filter(item => filter === 'all' || item.category === filter);
-    announcementEmpty?.classList.toggle('hidden', visible.length > 0);
-    visible.forEach((item, index) => {
-      const card = document.createElement('article');
-      card.className = 'announcement-card bg-white rounded-3xl border border-slate-200 p-6 reveal';
-      const color = item.category === 'penting' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700';
-      card.innerHTML = `
-        <div class="flex items-start justify-between gap-4">
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-2xl">${item.icon}</div>
-          <span class="rounded-full px-3 py-1 text-xs font-extrabold ${color}">${escapeHTML(item.label)}</span>
-        </div>
-        <p class="mt-5 text-xs text-slate-400">${formatDate(item.date)}</p>
-        <h3 class="mt-2 text-xl font-extrabold">${escapeHTML(item.title)}</h3>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">${escapeHTML(item.excerpt)}</p>
-        <button class="mt-6 text-sm font-extrabold text-green-700 transition hover:text-green-900" type="button">Baca selengkapnya →</button>`;
-      card.querySelector('button').addEventListener('click', () => openAnnouncement(item));
-      announcementGrid.appendChild(card);
-      requestAnimationFrame(() => card.classList.add('show'));
+  function renderAnnouncements() {
+    const targets = {
+      penting: document.getElementById('announcementGridPenting'),
+      kegiatan: document.getElementById('announcementGridKegiatan'),
+      lingkungan: document.getElementById('announcementGridLingkungan')
+    };
+    Object.entries(targets).forEach(([category, grid]) => {
+      if (!grid) return;
+      grid.innerHTML = '';
+      announcements.filter(item => item.category === category).forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'announcement-card rounded-3xl border p-6 reveal';
+        const color = item.category === 'penting' ? 'bg-red-100 text-red-700' : item.category === 'kegiatan' ? 'bg-sky-100 text-sky-700' : 'bg-green-100 text-green-700';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-2xl">${item.icon}</div>
+            <span class="rounded-full px-3 py-1 text-xs font-extrabold ${color}">${escapeHTML(item.label)}</span>
+          </div>
+          <p class="mt-5 text-xs text-slate-400">${formatDate(item.date)}</p>
+          <h3 class="mt-2 text-xl font-extrabold">${escapeHTML(item.title)}</h3>
+          <p class="mt-3 text-sm leading-relaxed">${escapeHTML(item.excerpt)}</p>
+          <button class="mt-6 text-sm font-extrabold transition hover:text-emerald-200" type="button">Baca selengkapnya →</button>`;
+        card.querySelector('button').addEventListener('click', () => openAnnouncement(item));
+        grid.appendChild(card);
+        requestAnimationFrame(() => card.classList.add('show'));
+      });
     });
   }
 
@@ -1992,12 +2018,6 @@ footer[id] {
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeAnnouncement();
-  });
-  document.querySelectorAll('.filter-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(item => item.classList.toggle('active', item === button));
-      renderAnnouncements(button.dataset.filter || 'all');
-    });
   });
   const featuredDate = document.getElementById('featuredDate');
   if (featuredDate) featuredDate.textContent = formatDate(featuredAnnouncement.date);
@@ -2306,6 +2326,45 @@ footer[id] {
   hero.style.backgroundSize = 'cover';
   // Posisi crop mengikuti CSS responsif untuk desktop dan HP.
   hero.style.backgroundRepeat = 'no-repeat';
+})();
+</script>
+
+
+<!-- Integrasi navigasi kategori Pengumuman Terbaru: langsung ke section tujuan -->
+<style id="rw18-announcement-navigation-fix">
+  :root { --rw18-announcement-nav-offset: 104px; }
+  #pengumuman-terbaru, #pengumuman-penting, #pengumuman-kegiatan, #pengumuman-lingkungan {
+    scroll-margin-top: var(--rw18-announcement-nav-offset) !important;
+    scroll-snap-align: none !important;
+  }
+  #pengumuman .filter-btn { cursor: pointer; text-decoration: none; }
+  #pengumuman .filter-btn:focus-visible, #pengumuman .announcement-category a:focus-visible {
+    outline: 3px solid #6ee7b7; outline-offset: 3px;
+  }
+  @media (max-width: 640px) { :root { --rw18-announcement-nav-offset: 88px; } }
+</style>
+<script id="rw18-announcement-navigation-fix-js">
+(() => {
+  const targets = ['pengumuman-terbaru','pengumuman-penting','pengumuman-kegiatan','pengumuman-lingkungan'];
+  document.querySelectorAll('#pengumuman nav[aria-label="Navigasi kategori pengumuman"] a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      if (!targets.includes(id)) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      history.replaceState(null, '', '#' + id);
+      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+  // Saat URL dibuka langsung dengan hash, tempatkan section tepat di bawah navbar.
+  window.addEventListener('load', () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (targets.includes(id)) {
+      const target = document.getElementById(id);
+      if (target) setTimeout(() => target.scrollIntoView({behavior:'auto', block:'start'}), 80);
+    }
+  });
 })();
 </script>
 
